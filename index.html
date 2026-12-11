@@ -1,35 +1,1721 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NyumbaLink — Houses, Shops & Offices for Rent in Kenya</title>
-<meta name="description" content="NyumbaLink connects landlords and tenants. List houses, shops and offices with photos and map locations. Request viewings, call or WhatsApp landlords directly.">
-<meta name="theme-color" content="#15803d">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="#/"><span class="brand-mark">🏠</span> Nyumba<span>Link</span></a>
-  <nav id="nav" class="nav"></nav>
-</header>
-<main id="app" class="container"></main>
-<footer class="footer">
-  <p>🏠 <strong>NyumbaLink</strong> — Rent is agreed and paid directly between tenant and landlord. We never handle money.</p>
-  <p class="muted">⚠️ Safety tip: Never pay a deposit before viewing a property and seeing the tenancy agreement.</p>
-</footer>
-<div id="modal"></div>
-<div id="toast" class="toast"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
-<html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAU AFRICA FOUNDATION | Kabiru Ecosystem Events & Booking Portal</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cinzel for luxury headers & Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for crisp UI & Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-</html>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            kbr: {
+              darkest: '#08191f',
+              dark: '#0b2229',
+              teal: '#0f2c35',
+              card: '#12343f',
+              cardHover: '#163f4c',
+              gold: '#e5b94c',
+              goldLight: '#f6d36b',
+              goldDark: '#b88e28',
+              cyan: '#29a3b8',
+              whatsapp: '#25D366'
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar and subtle visual refinements */
+    body {
+      background-color: #091d24;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f8dc81 0%, #e5b94c 50%, #c69320 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f3c64f 0%, #d9a326 100%);
+      color: #091d24;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #f9d670 0%, #e5b235 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(229, 185, 76, 0.35);
+    }
+
+    .glass-panel {
+      background: rgba(16, 46, 56, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 185, 76, 0.28);
+    }
+
+    .glass-card-subtle {
+      background: rgba(13, 38, 46, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(41, 163, 184, 0.22);
+    }
+
+    /* Print styling for E-Tickets */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-ticket-area, #printable-ticket-area * {
+        visibility: visible;
+      }
+      #printable-ticket-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #0b2229 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-kbr-gold selection:text-kbr-darkest">
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#081a20]/95 backdrop-blur-md border-b border-kbr-gold/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        
+        <!-- Brand Logo & Emblem -->
+        <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchView('events')">
+          <!-- Custom SVG Crest Emblem -->
+          <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-kbr-gold via-amber-500 to-emerald-700 p-0.5 shadow-md flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-kbr-darkest flex items-center justify-center border border-kbr-gold/50">
+              <svg class="w-6 h-6 md:w-7 md:h-7 text-kbr-gold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="32" cy="32" r="26" stroke-dasharray="4 2"/>
+                <path d="M32 14v36M22 26c0-6 20-6 20 0M18 36c6 4 22 4 28 0M25 46h14" stroke-linecap="round"/>
+                <circle cx="32" cy="14" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="font-display text-sm sm:text-base md:text-lg font-bold tracking-wider text-kbr-gold leading-tight">
+              TAU AFRICA FOUNDATION
+            </div>
+            <div class="text-[10px] sm:text-xs tracking-[0.2em] text-slate-300 font-medium">
+              KABIRU ECOSYSTEM
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2" id="desktop-nav">
+          <button onclick="switchView('events')" data-nav="events" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-kbr-gold border-b-2 border-kbr-gold transition">Events</button>
+          <button onclick="switchView('bookings')" data-nav="bookings" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">Bookings</button>
+          <button onclick="switchView('tickets')" data-nav="tickets" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            My Tickets
+            <span id="nav-ticket-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-kbr-gold text-kbr-darkest rounded-full">0</span>
+          </button>
+          <button onclick="switchView('admin')" data-nav="admin" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">Admin Panel</button>
+          <button onclick="switchView('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">About HQ</button>
+          <button onclick="switchView('contact')" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition">Contact</button>
+        </nav>
+
+        <!-- Right Action Controls: Admin Toggle & + Add New Event -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Admin Mode Toggle Pill -->
+          <button id="admin-toggle-btn" onclick="toggleAdminMode()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-kbr-teal border border-kbr-gold/40 hover:border-kbr-gold transition text-left" title="Toggle Admin Controls">
+            <div class="w-7 h-7 rounded-full bg-kbr-gold/20 border border-kbr-gold flex items-center justify-center text-kbr-gold text-xs">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div class="hidden sm:block leading-none">
+              <div class="text-xs font-semibold text-white">Admin</div>
+              <div id="admin-status-text" class="text-[10px] text-emerald-400 font-medium">Logged In</div>
+            </div>
+            <span id="admin-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </button>
+
+          <!-- + Add New Event Button (Admin Only) -->
+          <button id="header-add-event-btn" onclick="openEventModal()" class="gold-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 shadow-md">
+            <i class="fa-solid fa-plus"></i>
+            <span class="hidden sm:inline">Add New Event</span>
+            <span class="sm:hidden">Event</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-kbr-teal">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-700/60 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button onclick="switchView('events'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium bg-kbr-teal text-kbr-gold">Events</button>
+        <button onclick="switchView('bookings'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-kbr-teal">Bookings</button>
+        <button onclick="switchView('tickets'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-kbr-teal">My Tickets</button>
+        <button onclick="switchView('admin'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-kbr-teal">Admin Panel</button>
+        <button onclick="switchView('about'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-kbr-teal">About HQ</button>
+        <button onclick="switchView('contact'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-kbr-teal">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION WITH KABIRU ECOSYSTEM FAMILY TREE HQ WASHOUT BACKGROUND
+       ===================================================================== -->
+  <section class="relative overflow-hidden border-b border-kbr-gold/25 bg-[#0c2b35]">
+    <!-- Architectural HQ Washout Background Layer (Full Building Visible on Mobile & Desktop) -->
+    <div class="absolute inset-0 z-0 pointer-events-none flex flex-col justify-start md:justify-center items-center">
+      <!-- Illustrated Architectural SVG with viewBox focused on full HQ structure so mobile & desktop show the entire house -->
+      <svg class="w-full h-auto max-h-[260px] sm:max-h-[340px] md:max-h-none md:h-full object-contain md:object-cover object-top md:object-center opacity-35 mix-blend-luminosity" viewBox="160 20 1120 390" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hqWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+          <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b45309"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <!-- Sky Backdrop -->
+        <rect x="160" y="20" width="1120" height="390" fill="#1e3a4c"/>
+        <!-- Main Neoclassical HQ Building Structure -->
+        <rect x="240" y="95" width="960" height="275" fill="url(#hqWall)" rx="4"/>
+        <!-- Center Elevated Crown -->
+        <rect x="490" y="42" width="460" height="75" fill="url(#hqWall)"/>
+        <rect x="485" y="38" width="470" height="8" fill="url(#goldTrim)"/>
+        <!-- Crest Emblem on Top Center -->
+        <circle cx="720" cy="80" r="28" fill="#0f2c35" stroke="#e5b94c" stroke-width="3"/>
+        <path d="M720 62v36M708 76c0-8 24-8 24 0" stroke="#e5b94c" stroke-width="2.5" fill="none"/>
+        <!-- Left & Right Wing Rooflines -->
+        <rect x="235" y="92" width="260" height="7" fill="url(#goldTrim)"/>
+        <rect x="945" y="92" width="260" height="7" fill="url(#goldTrim)"/>
+        <!-- Flags on Right Roof -->
+        <g stroke="#e2e8f0" stroke-width="2">
+          <line x1="1010" y1="45" x2="1010" y2="92"/><rect x="1010" y="47" width="26" height="16" fill="#dc2626" stroke="none"/>
+          <line x1="1050" y1="45" x2="1050" y2="92"/><rect x="1050" y="47" width="26" height="16" fill="#15803d" stroke="none"/>
+          <line x1="1090" y1="45" x2="1090" y2="92"/><rect x="1090" y="47" width="26" height="16" fill="#0284c7" stroke="none"/>
+          <line x1="1130" y1="45" x2="1130" y2="92"/><rect x="1130" y="47" width="26" height="16" fill="#eab308" stroke="none"/>
+          <line x1="1170" y1="45" x2="1170" y2="92"/><rect x="1170" y="47" width="26" height="16" fill="#9333ea" stroke="none"/>
+        </g>
+        <!-- Building Facade Text -->
+        <text x="720" y="152" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="26" fill="#92400e" letter-spacing="3">KABIRU ECOSYSTEM</text>
+        <text x="720" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#78350f" letter-spacing="4">FAMILY TREE HQ</text>
+        <text x="1075" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#92400e">Trust on Community Value</text>
+        <!-- Columns & Grand Entrance -->
+        <rect x="615" y="195" width="18" height="170" fill="#e2e8f0" stroke="#94a3b8"/>
+        <rect x="655" y="195" width="18" height="170" fill="#e2e8f0" stroke="#94a3b8"/>
+        <rect x="767" y="195" width="18" height="170" fill="#e2e8f0" stroke="#94a3b8"/>
+        <rect x="807" y="195" width="18" height="170" fill="#e2e8f0" stroke="#94a3b8"/>
+        <rect x="678" y="215" width="84" height="150" fill="#1e293b"/>
+        <!-- Medallions flanking entrance -->
+        <circle cx="565" cy="255" r="26" fill="#14532d" stroke="#e5b94c" stroke-width="3"/>
+        <text x="565" y="260" text-anchor="middle" font-size="13" font-weight="bold" fill="#fde047">iKb</text>
+        <circle cx="875" cy="255" r="26" fill="#14532d" stroke="#e5b94c" stroke-width="3"/>
+        <text x="875" y="260" text-anchor="middle" font-size="13" font-weight="bold" fill="#fde047">iKb</text>
+        <!-- Windows Grid -->
+        <g fill="#334155" opacity="0.75">
+          <rect x="280" y="135" width="55" height="75" rx="2"/><rect x="365" y="135" width="55" height="75" rx="2"/>
+          <rect x="280" y="240" width="55" height="85" rx="2"/><rect x="365" y="240" width="55" height="85" rx="2"/>
+          <rect x="985" y="165" width="48" height="65" rx="2"/><rect x="1060" y="165" width="48" height="65" rx="2"/><rect x="1135" y="165" width="48" height="65" rx="2"/>
+          <rect x="985" y="255" width="48" height="75" rx="2"/><rect x="1060" y="255" width="48" height="75" rx="2"/><rect x="1135" y="255" width="48" height="75" rx="2"/>
+        </g>
+        <!-- Stone Perimeter Wall & Courtyard -->
+        <rect x="160" y="365" width="1120" height="45" fill="#475569"/>
+        <rect x="180" y="340" width="440" height="35" fill="#a8a29e" stroke="#78716c"/>
+        <rect x="820" y="340" width="440" height="35" fill="#a8a29e" stroke="#78716c"/>
+      </svg>
+      <!-- Soft Gradient Overlay that keeps the entire HQ building visible on mobile & desktop -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#081a20]/45 via-[#0b252e]/65 to-[#091d24]"></div>
+    </div>
+
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 md:pt-14 pb-8 md:pb-10 text-center">
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 md:pt-14 md:pb-10 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-kbr-darkest/80 border border-kbr-gold/40 text-kbr-gold text-xs font-medium mb-4 shadow">
+        <i class="fa-solid fa-landmark"></i>
+        <span>tauafrica.kabiru.org/events • Official Ecosystem Portal</span>
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tracking-wide drop-shadow-md">
+        KABIRU ECOSYSTEM EVENTS &amp; BOOKING PORTAL
+      </h1>
+
+      <p class="mt-3 text-sm sm:text-base md:text-lg text-slate-200 max-w-3xl mx-auto font-normal">
+        Reserve Your Seat &bull; Creating a <span class="text-kbr-gold font-semibold">“Credit-Value Economy”</span> through the Power of Declarations
+      </p>
+
+      <!-- =====================================================================
+           FILTER & SEARCH BAR
+           ===================================================================== -->
+      <div id="filter-bar-container" class="mt-8 max-w-4xl mx-auto glass-panel rounded-xl p-3 shadow-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+          <!-- Search Input -->
+          <div class="lg:col-span-4 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Search events, topics..." 
+              class="w-full pl-9 pr-3 py-2 bg-kbr-darkest/90 border border-slate-600/70 focus:border-kbr-gold rounded-lg text-sm text-white placeholder-slate-400 focus:outline-none">
+          </div>
+
+          <!-- Category Dropdown -->
+          <div class="lg:col-span-2">
+            <select id="filter-category" onchange="applyFilters()" class="w-full px-3 py-2 bg-kbr-darkest/90 border border-slate-600/70 focus:border-kbr-gold rounded-lg text-sm text-slate-200 focus:outline-none">
+              <option value="all">Category: All</option>
+              <option value="Launch">Pre-Launch</option>
+              <option value="Summit">Summit</option>
+              <option value="Workshop">Workshop</option>
+            </select>
+          </div>
+
+          <!-- Date Filter -->
+          <div class="lg:col-span-2">
+            <select id="filter-date" onchange="applyFilters()" class="w-full px-3 py-2 bg-kbr-darkest/90 border border-slate-600/70 focus:border-kbr-gold rounded-lg text-sm text-slate-200 focus:outline-none">
+              <option value="all">Date: Any</option>
+              <option value="2026">Dec 2026</option>
+              <option value="2027">Q1 2027</option>
+            </select>
+          </div>
+
+          <!-- Venue Filter -->
+          <div class="lg:col-span-2">
+            <select id="filter-venue" onchange="applyFilters()" class="w-full px-3 py-2 bg-kbr-darkest/90 border border-slate-600/70 focus:border-kbr-gold rounded-lg text-sm text-slate-200 focus:outline-none">
+              <option value="all">Venue: All</option>
+              <option value="Davana">Davana Hotel</option>
+              <option value="HQ">Kabiru HQ</option>
+              <option value="Online">Online / Hybrid</option>
+            </select>
+          </div>
+
+          <!-- Availability Filter -->
+          <div class="lg:col-span-2">
+            <select id="filter-availability" onchange="applyFilters()" class="w-full px-3 py-2 bg-kbr-darkest/90 border border-slate-600/70 focus:border-kbr-gold rounded-lg text-sm text-slate-200 focus:outline-none">
+              <option value="all">Availability</option>
+              <option value="available">Seats Open</option>
+              <option value="free">Free Tier Open</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN CONTENT AREA (DYNAMICALLY SWITCHABLE VIEWS)
+       ===================================================================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- VIEW 1: EVENTS & BOOKING PORTAL (DEFAULT PRIMARY VIEW) -->
+    <div id="view-events" class="view-section grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      
+      <!-- LEFT MAIN COLUMN (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-8" id="events-feed-container">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- RIGHT SIDEBAR COLUMN (4 cols on lg) -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        
+        <!-- 1. Admin Dashboard Summary Card -->
+        <div class="glass-card-subtle rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-chart-line text-kbr-gold"></i>
+              Admin Dashboard Summary
+            </h3>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Live Sync</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="bg-kbr-darkest/70 p-3 rounded-xl border border-slate-700/60">
+              <div class="text-[11px] text-slate-400">Active Events</div>
+              <div id="stat-active-events" class="text-xl sm:text-2xl font-bold text-kbr-gold mt-1">3</div>
+            </div>
+            <div class="bg-kbr-darkest/70 p-3 rounded-xl border border-slate-700/60">
+              <div class="text-[11px] text-slate-400">Total Bookings</div>
+              <div id="stat-total-bookings" class="text-xl sm:text-2xl font-bold text-white mt-1">382</div>
+            </div>
+            <div class="bg-kbr-darkest/70 p-3 rounded-xl border border-slate-700/60">
+              <div class="text-[11px] text-slate-400">Revenue</div>
+              <div id="stat-total-revenue" class="text-lg sm:text-xl font-bold text-kbr-gold mt-1">KES 680K</div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-700/60 flex justify-between items-center text-xs">
+            <span class="text-slate-400">Supabase Ready Schema</span>
+            <button onclick="switchView('bookings')" class="text-kbr-gold hover:underline font-medium">View All Attendees &rarr;</button>
+          </div>
+        </div>
+
+        <!-- 2. + Create New Event Quick Card -->
+        <div id="sidebar-create-card" class="glass-card-subtle rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center gap-4">
+            <div class="flex-1">
+              <h3 class="text-base font-bold text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-plus text-kbr-gold"></i> Create New Event
+              </h3>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                Launch a new Tau Africa or Kabiru Ecosystem gathering with custom seat tiers and instant WhatsApp sharing.
+              </p>
+              <button onclick="openEventModal()" class="mt-3 gold-btn px-4 py-2 rounded-lg text-xs inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-calendar-plus"></i> Launch Event Builder
+              </button>
+            </div>
+            <!-- Mini Form Preview Graphic -->
+            <div class="hidden sm:flex w-24 h-24 rounded-xl bg-gradient-to-br from-slate-100 to-slate-300 p-2.5 flex-col justify-between shadow-inner shrink-0 border border-kbr-gold/40">
+              <div class="text-[8px] font-bold text-slate-800 border-b border-slate-400 pb-1">Create New Event</div>
+              <div class="space-y-1">
+                <div class="h-1.5 bg-slate-400 rounded w-full"></div>
+                <div class="h-1.5 bg-slate-400 rounded w-3/4"></div>
+                <div class="h-2 bg-amber-500 rounded w-1/2 mt-1"></div>
+              </div>
+              <div class="text-[7px] text-slate-600 font-semibold">3 Seat Classes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Upcoming Events List Card -->
+        <div class="glass-card-subtle rounded-2xl p-5 shadow-xl">
+          <h3 class="text-base font-bold text-white mb-3 flex items-center justify-between">
+            <span>Upcoming Events List</span>
+            <i class="fa-regular fa-calendar-days text-kbr-gold text-sm"></i>
+          </h3>
+          <div id="sidebar-upcoming-list" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- VIEW 2: BOOKINGS / MANAGE ATTENDEES -->
+    <div id="view-bookings" class="view-section hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-700/70">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-kbr-gold">Event Bookings &amp; Attendee Registry</h2>
+            <p class="text-sm text-slate-300 mt-1">Manage seat reservations, verify payments, and check in guests at the venue.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="booking-search-input" oninput="renderBookingsTable()" placeholder="Search name, ticket ID, phone..." 
+              class="px-3.5 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+            <button onclick="exportBookingsCSV()" class="px-3.5 py-2 rounded-lg bg-kbr-teal border border-kbr-gold/40 text-kbr-gold hover:bg-kbr-cardHover text-sm font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto mt-5">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-xs uppercase text-slate-400">
+                <th class="py-3 px-3">Ticket ID</th>
+                <th class="py-3 px-3">Attendee</th>
+                <th class="py-3 px-3">Event</th>
+                <th class="py-3 px-3">Seat Class</th>
+                <th class="py-3 px-3">Qty</th>
+                <th class="py-3 px-3">Amount</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table-body" class="divide-y divide-slate-800 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: MY TICKETS -->
+    <div id="view-tickets" class="view-section hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-700/70">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-kbr-gold">My Reserved E-Tickets</h2>
+            <p class="text-sm text-slate-300 mt-1">Present your digital pass at Davana Hotel or Kabiru Ecosystem HQ check-in.</p>
+          </div>
+          <button onclick="switchView('events')" class="gold-btn px-4 py-2 rounded-lg text-sm">
+            + Book Another Seat
+          </button>
+        </div>
+
+        <div id="my-tickets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: ADMIN PANEL & SUPABASE/GITHUB INTEGRATION GUIDE -->
+    <div id="view-admin" class="view-section hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700/70">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-kbr-gold">Admin Control Center</h2>
+            <p class="text-sm text-slate-300 mt-1">Create, edit, or remove events and inspect live seat capacities.</p>
+          </div>
+          <div class="flex gap-3">
+            <button onclick="resetDemoData()" class="px-4 py-2 rounded-lg border border-rose-500/50 text-rose-300 hover:bg-rose-950/50 text-xs font-medium">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Reset Default Events
+            </button>
+            <button onclick="openEventModal()" class="gold-btn px-4 py-2 rounded-lg text-sm">
+              <i class="fa-solid fa-plus mr-1"></i> Add New Event
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Events Management List -->
+        <div id="admin-events-list" class="mt-6 space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: ABOUT HQ -->
+    <div id="view-about" class="view-section hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-6 md:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="px-3 py-1 rounded-full bg-kbr-gold/15 border border-kbr-gold/40 text-kbr-gold text-xs font-semibold">
+              TAU AFRICA FOUNDATION &amp; KABIRU ECOSYSTEM
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Kabiru Ecosystem Family Tree HQ
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Anchored on the foundational principle of <strong class="text-kbr-gold">“Trust on Community Value”</strong>, the Tau Africa Foundation and Kabiru Ecosystem Family Tree pioneer a resilient <strong>Credit-Value Economy</strong> through the power of Declarations and community-backed Trusted Ledgers.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-kbr-darkest/80 p-4 rounded-xl border border-kbr-gold/25">
+                <div class="text-kbr-gold font-bold text-sm mb-1"><i class="fa-solid fa-coins mr-1.5"></i> iKbc Gate (1:1) &amp; Sovereign</div>
+                <p class="text-xs text-slate-300">Enabling liquid and utility credits that cushion communities against predatory debt systems.</p>
+              </div>
+              <div class="bg-kbr-darkest/80 p-4 rounded-xl border border-kbr-gold/25">
+                <div class="text-kbr-gold font-bold text-sm mb-1"><i class="fa-solid fa-sitemap mr-1.5"></i> Family Tree Ledgers</div>
+                <p class="text-xs text-slate-300">Connecting generational value across Africa at <span class="text-cyan-300">kabiru.org</span> and <span class="text-cyan-300">tauafrica.kabiru.org</span>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border-2 border-kbr-gold/40 bg-kbr-darkest p-6 text-center shadow-2xl">
+              <div class="w-16 h-16 mx-auto rounded-full bg-kbr-gold/20 border border-kbr-gold flex items-center justify-center text-kbr-gold text-2xl mb-4">
+                <i class="fa-solid fa-building-columns"></i>
+              </div>
+              <h3 class="font-display text-lg font-bold text-kbr-gold">KABIRU ECOSYSTEM HQ</h3>
+              <p class="text-xs text-slate-400 mt-1">Nairobi, Kenya &bull; Pan-African Hub</p>
+              <div class="mt-5 pt-4 border-t border-slate-700/70 space-y-2 text-xs text-slate-300">
+                <div><strong>Main Portal:</strong> tauafrica.kabiru.org</div>
+                <div><strong>Family Tree:</strong> kabiru.org</div>
+                <div><strong>Next Flagship Event:</strong> Mon, 21st Dec 2026 @ Davana Hotel</div>
+              </div>
+              <button onclick="switchView('events')" class="mt-5 w-full gold-btn py-2.5 rounded-xl text-sm">
+                Explore Upcoming Events
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 6: CONTACT -->
+    <div id="view-contact" class="view-section hidden">
+      <div class="max-w-2xl mx-auto glass-panel rounded-2xl p-6 md:p-8">
+        <h2 class="font-display text-2xl font-bold text-kbr-gold">Contact Tau Africa Secretariat</h2>
+        <p class="text-sm text-slate-300 mt-1">For VIP protocol, dignitary accreditation, investor inquiries, or partnership declarations.</p>
+        
+        <form onsubmit="handleContactSubmit(event)" class="mt-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+              <input type="text" required placeholder="e.g. Dr. Kamau Njoroge" class="w-full px-3.5 py-2.5 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Email / WhatsApp</label>
+              <input type="text" required placeholder="+254 700 000 000" class="w-full px-3.5 py-2.5 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Inquiry Type</label>
+            <select class="w-full px-3.5 py-2.5 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+              <option>VIP / Dignitary Protocol</option>
+              <option>Investor &amp; Ecosystem Partnership</option>
+              <option>General Event Booking Support</option>
+              <option>Media &amp; Press Accreditation</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Message</label>
+            <textarea rows="4" required placeholder="How can our Secretariat assist you?" class="w-full px-3.5 py-2.5 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="gold-btn px-6 py-2.5 rounded-lg text-sm">Send Message to Secretariat</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="bg-[#07151a] border-t border-kbr-gold/20 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="text-kbr-gold font-display font-bold">TAU AFRICA FOUNDATION</span>
+        <span>&bull;</span>
+        <span>Cushioning Community against debt systems with a credit-value economy</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://tauafrica.kabiru.org" target="_blank" class="hover:text-kbr-gold transition">tauafrica.kabiru.org</a>
+        <span>|</span>
+        <a href="https://kabiru.org" target="_blank" class="hover:text-kbr-gold transition">kabiru.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: INTERACTIVE SEAT BOOKING & 1:1 PARITY CHECKOUT MODAL
+       ===================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-kbr-gold/50 relative my-8">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-kbr-darkest flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-kbr-gold text-xs font-bold uppercase tracking-wider mb-1">
+        <i class="fa-solid fa-ticket"></i> Official Ecosystem Checkout
+      </div>
+      <h3 id="modal-event-title" class="font-display text-lg sm:text-xl font-bold text-white">KABIRU PRE-LAUNCH EVENT</h3>
+      <p id="modal-event-meta" class="text-xs text-slate-300 mt-1">Monday, 21st December 2026 &bull; Davana Hotel, Donholm, Nairobi</p>
+
+      <!-- Selected Tier Banner -->
+      <div class="mt-4 p-3.5 rounded-xl bg-kbr-darkest border border-kbr-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <div id="modal-tier-name" class="text-sm font-bold text-kbr-gold">VIP / Dignitary Class</div>
+          <div id="modal-tier-desc" class="text-xs text-slate-400">Front Row / Priority Access</div>
+        </div>
+        <div class="sm:text-right">
+          <div id="modal-tier-price" class="text-xs sm:text-sm font-bold text-white">10,000 iKbc / KES 10,000 / $80</div>
+          <div id="modal-tier-qty-badge" class="text-xs text-emerald-400 font-medium">1 Seat Selected</div>
+        </div>
+      </div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="booking-event-id">
+        <input type="hidden" id="booking-tier-key">
+        <input type="hidden" id="selected-payment-channel" value="ikbc">
+
+        <!-- Attendee Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Full Name (For Pass) *</label>
+            <input type="text" id="booker-name" required placeholder="e.g. Grace Wanjiku Mwangi"
+              class="w-full px-3.5 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Phone / WhatsApp *</label>
+            <input type="tel" id="booker-phone" required placeholder="+254 712 345 678"
+              class="w-full px-3.5 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Email Address *</label>
+            <input type="email" id="booker-email" required placeholder="you@example.com"
+              class="w-full px-3.5 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Number of Seats *</label>
+            <input type="number" id="booker-qty" min="1" max="20" value="1" oninput="updateBookingModalTotal()" required
+              class="w-full px-3.5 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             PAID TIERS: 1:1 PARITY 3-CHANNEL CHECKOUT (iKbc / M-Pesa / Visa)
+             =============================================================== -->
+        <div id="paid-checkout-section" class="space-y-3 pt-1">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-kbr-gold uppercase tracking-wider">Select Currency &amp; Payment Checkout</label>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">
+              1:1 Parity (1 iKbc = 1 KES)
+            </span>
+          </div>
+
+          <!-- 3 Interactive Payment Channel Tabs -->
+          <div class="grid grid-cols-3 gap-2">
+            <!-- Tab 1: Kabiru iKbc -->
+            <button type="button" id="pay-tab-ikbc" onclick="selectPaymentChannel('ikbc')"
+              class="pay-channel-tab p-2.5 rounded-xl border-2 border-kbr-gold bg-kbr-darkest text-left transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-kbr-gold">Kabiru Wallet</span>
+                <i class="fa-solid fa-coins text-kbr-gold text-xs"></i>
+              </div>
+              <div id="tab-price-ikbc" class="text-xs sm:text-sm font-bold text-white mt-1">10,000 iKbc</div>
+              <div class="text-[10px] text-emerald-400">1:1 Local Parity</div>
+            </button>
+
+            <!-- Tab 2: M-Pesa KES -->
+            <button type="button" id="pay-tab-mpesa" onclick="selectPaymentChannel('mpesa')"
+              class="pay-channel-tab p-2.5 rounded-xl border border-slate-600 bg-kbr-darkest/60 text-left transition hover:border-emerald-400">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-emerald-400">M-Pesa</span>
+                <i class="fa-solid fa-mobile-screen-button text-emerald-400 text-xs"></i>
+              </div>
+              <div id="tab-price-mpesa" class="text-xs sm:text-sm font-bold text-white mt-1">KES 10,000</div>
+              <div class="text-[10px] text-slate-400">STK Push / Till</div>
+            </button>
+
+            <!-- Tab 3: Visa Card USD -->
+            <button type="button" id="pay-tab-visa" onclick="selectPaymentChannel('visa')"
+              class="pay-channel-tab p-2.5 rounded-xl border border-slate-600 bg-kbr-darkest/60 text-left transition hover:border-sky-400">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-sky-400">Visa Card</span>
+                <i class="fa-brands fa-cc-visa text-sky-400 text-sm"></i>
+              </div>
+              <div id="tab-price-visa" class="text-xs sm:text-sm font-bold text-white mt-1">$80.00 USD</div>
+              <div class="text-[10px] text-slate-400">International Card</div>
+            </button>
+          </div>
+
+          <!-- Dynamic Checkout Panel 1: Kabiru Wallet (iKbc) -->
+          <div id="checkout-panel-ikbc" class="p-3.5 rounded-xl bg-kbr-darkest/90 border border-kbr-gold/40 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-kbr-gold font-semibold"><i class="fa-solid fa-wallet mr-1"></i> Kabiru Trusted Ledger Settlement</span>
+              <span class="text-slate-300 font-mono">Rate: 1 iKbc = 1.00 KES</span>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">Kabiru Member ID / iKbc Wallet Address *</label>
+              <input type="text" id="ikbc-wallet-id" placeholder="e.g. KBR-ID-88420 or member@kabiru.org"
+                class="w-full px-3 py-2 bg-kbr-teal/60 border border-slate-600 rounded-lg text-xs text-white focus:border-kbr-gold focus:outline-none">
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Authorizes instant deduction from your liquid <strong class="text-kbr-gold">iKbc Gate / Sovereign</strong> balance at exact 1:1 local fiat parity.
+            </p>
+          </div>
+
+          <!-- Dynamic Checkout Panel 2: M-Pesa Express (KES) -->
+          <div id="checkout-panel-mpesa" class="hidden p-3.5 rounded-xl bg-kbr-darkest/90 border border-emerald-500/40 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-phone-volume mr-1"></i> Safaricom M-Pesa Express Checkout</span>
+              <span class="text-slate-300 font-mono">Currency: KES</span>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 mb-1">M-Pesa Prompt Phone Number *</label>
+              <input type="tel" id="mpesa-phone-input" placeholder="e.g. 0712 345 678"
+                class="w-full px-3 py-2 bg-kbr-teal/60 border border-slate-600 rounded-lg text-xs text-white focus:border-emerald-400 focus:outline-none">
+            </div>
+            <p class="text-[11px] text-slate-400">
+              An M-Pesa STK push prompt for <strong id="mpesa-inline-amt" class="text-emerald-300">KES 10,000</strong> will be sent to your handset upon clicking confirm.
+            </p>
+          </div>
+
+          <!-- Dynamic Checkout Panel 3: Visa / Mastercard (USD) -->
+          <div id="checkout-panel-visa" class="hidden p-3.5 rounded-xl bg-kbr-darkest/90 border border-sky-500/40 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-sky-400 font-semibold"><i class="fa-regular fa-credit-card mr-1"></i> Visa / International Card Checkout</span>
+              <span class="text-slate-300 font-mono">Currency: USD ($)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="visa-card-number" placeholder="Card Number (4532 •••• •••• 8890)"
+                class="sm:col-span-2 w-full px-3 py-2 bg-kbr-teal/60 border border-slate-600 rounded-lg text-xs text-white focus:border-sky-400 focus:outline-none">
+              <input type="text" id="visa-expiry" placeholder="MM / YY"
+                class="w-full px-3 py-2 bg-kbr-teal/60 border border-slate-600 rounded-lg text-xs text-white focus:border-sky-400 focus:outline-none">
+              <input type="text" id="visa-cvv" placeholder="CVV (3 digits)"
+                class="w-full px-3 py-2 bg-kbr-teal/60 border border-slate-600 rounded-lg text-xs text-white focus:border-sky-400 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             GENERAL CLASS: ECOSYSTEM MERCH / STORE GATE-PASS SECTION
+             =============================================================== -->
+        <div id="general-merch-section" class="hidden space-y-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 space-y-2.5">
+            <div class="flex items-start gap-2.5">
+              <i class="fa-solid fa-shirt text-emerald-400 text-base mt-0.5"></i>
+              <div>
+                <div class="text-xs font-bold text-emerald-300 uppercase tracking-wide">
+                  General Admission Rule: Ecosystem Item = Gate Pass
+                </div>
+                <p class="text-[11px] text-slate-200 mt-1 leading-relaxed">
+                  General seat reservation is <strong>FREE</strong>, provided you purchase <strong>any Kabiru Ecosystem item of any amount</strong> (T-Shirt, Hat/Cap, Calendar, Book, etc.) either at our online store or at the Gate on event day. Your receipt or physical item serves as your Gate Pass!
+                </p>
+              </div>
+            </div>
+
+            <!-- Select Eligible Merch Item -->
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1">Select Preferred Ecosystem Item *</label>
+              <select id="merch-item-select" class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-xs text-white focus:border-emerald-400 focus:outline-none">
+                <option value="Kabiru Ecosystem T-Shirt">Kabiru Ecosystem T-Shirt (Online Store or Gate)</option>
+                <option value="Tau Africa Branded Hat / Cap">Tau Africa Branded Hat / Cap (Online Store or Gate)</option>
+                <option value="2027 Credit-Value Wall Calendar">2027 Credit-Value Wall Calendar (Online Store or Gate)</option>
+                <option value="Power of Declarations Handbook">Power of Declarations Handbook (Online Store or Gate)</option>
+                <option value="Any Ecosystem Store Item">Other Kabiru Store Item (Any Amount)</option>
+              </select>
+            </div>
+
+            <!-- Fulfillment Choice: Online Store Receipt vs Pay at Gate -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <label class="flex items-start gap-2 bg-kbr-darkest p-2.5 rounded-lg border border-slate-600 cursor-pointer">
+                <input type="radio" name="merchMode" value="Online Store Purchase" checked onchange="toggleMerchReceiptInput()" class="mt-0.5 accent-emerald-400">
+                <span class="text-[11px] text-slate-200 leading-tight">
+                  <strong class="block text-white">Online Store Order</strong>
+                  Enter receipt # or visit <a href="https://kabiru.org" target="_blank" class="text-kbr-gold underline">kabiru.org</a>
+                </span>
+              </label>
+              <label class="flex items-start gap-2 bg-kbr-darkest p-2.5 rounded-lg border border-slate-600 cursor-pointer">
+                <input type="radio" name="merchMode" value="Purchase Item at Event Gate" onchange="toggleMerchReceiptInput()" class="mt-0.5 accent-emerald-400">
+                <span class="text-[11px] text-slate-200 leading-tight">
+                  <strong class="block text-white">Buy at Event Gate</strong>
+                  Pick &amp; pay at Davana Hotel desk
+                </span>
+              </label>
+            </div>
+
+            <div id="merch-receipt-box">
+              <label class="block text-[11px] text-slate-300 mb-1">Store Order / Receipt Number (Optional if ordering after booking)</label>
+              <input type="text" id="merch-receipt-input" placeholder="e.g. KBR-STORE-4910 (or leave blank to order via link)"
+                class="w-full px-3 py-1.5 bg-kbr-darkest border border-slate-600 rounded-lg text-xs text-white focus:border-emerald-400 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Total Summary & Dynamic CTA Button -->
+        <div class="pt-3 border-t border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs text-slate-400">Checkout Total:</span>
+            <div id="modal-total-amount" class="text-lg font-bold text-kbr-gold">10,000 iKbc</div>
+          </div>
+          <button type="submit" id="booking-submit-btn" class="gold-btn px-5 py-2.5 rounded-xl text-sm shadow-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-check-circle"></i> <span id="booking-submit-label">Pay 10,000 iKbc &amp; Issue Pass</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: INSTANT DIGITAL E-TICKET PASS MODAL
+       ===================================================================== -->
+  <div id="ticket-pass-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="max-w-md w-full my-8">
+      <div id="printable-ticket-area" class="bg-gradient-to-b from-[#113540] to-[#091d24] rounded-2xl border-2 border-kbr-gold shadow-2xl overflow-hidden">
+        <!-- Ticket Header -->
+        <div class="bg-kbr-darkest px-6 py-4 border-b border-kbr-gold/30 flex items-center justify-between">
+          <div>
+            <div class="font-display text-xs font-bold text-kbr-gold tracking-wider">TAU AFRICA FOUNDATION</div>
+            <div class="text-[10px] text-slate-400">KABIRU ECOSYSTEM OFFICIAL PASS</div>
+          </div>
+          <span id="pass-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            CONFIRMED
+          </span>
+        </div>
+
+        <!-- Ticket Body -->
+        <div class="p-6 space-y-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-kbr-gold font-semibold" id="pass-tier-badge">VIP / DIGNITARY CLASS</div>
+            <h3 id="pass-event-title" class="font-display text-xl font-bold text-white mt-0.5">KABIRU PRE-LAUNCH EVENT</h3>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs bg-kbr-darkest/70 p-3.5 rounded-xl border border-slate-700/70">
+            <div>
+              <span class="text-slate-400 block">Attendee Name</span>
+              <strong id="pass-attendee-name" class="text-white text-sm">Attendee Name</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Admits</span>
+              <strong id="pass-qty" class="text-kbr-gold text-sm">1 Seat</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Date &amp; Time</span>
+              <strong id="pass-datetime" class="text-slate-200">Mon, 21st Dec 2026 | 2PM</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Venue</span>
+              <strong id="pass-venue" class="text-slate-200">Davana Hotel, Nairobi</strong>
+            </div>
+          </div>
+
+          <!-- Simulated QR & Ticket ID -->
+          <div class="flex items-center justify-between bg-white text-slate-900 p-3.5 rounded-xl">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-slate-500">Ticket Reference ID</div>
+              <div id="pass-ticket-id" class="font-mono text-base font-extrabold text-slate-900">KBR-2026-8492</div>
+              <div id="pass-payment-info" class="text-[11px] text-emerald-700 font-semibold mt-0.5">10,000 iKbc (Kabiru Wallet)</div>
+            </div>
+            <!-- Crisp SVG QR Matrix -->
+            <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" fill="#091d24">
+              <rect x="4" y="4" width="18" height="18" fill="none" stroke="#091d24" stroke-width="4"/>
+              <rect x="9" y="9" width="8" height="8"/>
+              <rect x="42" y="4" width="18" height="18" fill="none" stroke="#091d24" stroke-width="4"/>
+              <rect x="47" y="9" width="8" height="8"/>
+              <rect x="4" y="42" width="18" height="18" fill="none" stroke="#091d24" stroke-width="4"/>
+              <rect x="9" y="47" width="8" height="8"/>
+              <rect x="28" y="6" width="6" height="6"/><rect x="28" y="18" width="6" height="10"/>
+              <rect x="6" y="28" width="10" height="6"/><rect x="22" y="32" width="12" height="6"/>
+              <rect x="40" y="28" width="8" height="8"/><rect x="52" y="32" width="8" height="12"/>
+              <rect x="28" y="44" width="8" height="16"/><rect x="42" y="48" width="14" height="8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket Action Buttons (Outside print area) -->
+      <div class="mt-4 flex items-center justify-between gap-2">
+        <button onclick="window.print()" class="flex-1 py-2.5 px-4 rounded-xl bg-kbr-teal border border-kbr-gold/50 text-kbr-gold font-semibold text-xs hover:bg-kbr-cardHover flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-print"></i> Print / Save PDF
+        </button>
+        <button id="pass-whatsapp-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-[#25D366] text-slate-950 font-bold text-xs hover:brightness-105 flex items-center justify-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-sm"></i> Send to WhatsApp
+        </button>
+        <button onclick="closeTicketPassModal()" class="py-2.5 px-4 rounded-xl bg-slate-800 text-slate-200 font-semibold text-xs hover:bg-slate-700">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: ADMIN CREATE / EDIT EVENT MODAL
+       ===================================================================== -->
+  <div id="event-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-kbr-gold/50 relative my-8">
+      <button onclick="closeEventModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-kbr-darkest flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 id="editor-modal-heading" class="font-display text-xl font-bold text-kbr-gold">Create New Ecosystem Event</h3>
+      <p class="text-xs text-slate-300 mt-1">Configure event details, venue, topic tags, and the 3-tier booking classes.</p>
+
+      <form id="event-editor-form" onsubmit="saveEventForm(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="edit-event-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Event Title *</label>
+            <input type="text" id="edit-title" required placeholder="e.g. KABIRU PRE-LAUNCH EVENT"
+              class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Subtitle / Host *</label>
+            <input type="text" id="edit-subtitle" required value="Tau Africa Foundation & Kabiru Ecosystem Family Tree"
+              class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Display Date *</label>
+            <input type="text" id="edit-date" required placeholder="Monday, 21st December 2026"
+              class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Time Window *</label>
+            <input type="text" id="edit-time" required placeholder="2:00 PM – 4:00 PM"
+              class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Category *</label>
+            <select id="edit-category" class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+              <option value="Launch">Pre-Launch</option>
+              <option value="Summit">Summit</option>
+              <option value="Workshop">Workshop</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Venue Location *</label>
+            <input type="text" id="edit-venue" required placeholder="Davana Hotel, Donholm, Nairobi (In-Person)"
+              class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Covering Topics (Comma separated) *</label>
+            <input type="text" id="edit-topics" required placeholder="Credit Value Economy, Power of Declarations, Liquid & Utility Credits"
+              class="w-full px-3 py-2 bg-kbr-darkest border border-slate-600 rounded-lg text-sm text-white focus:border-kbr-gold focus:outline-none">
+          </div>
+        </div>
+
+        <!-- 3-Tier Seat Configuration -->
+        <div class="pt-2 border-t border-slate-700/80">
+          <div class="text-xs font-bold text-kbr-gold uppercase tracking-wider mb-2.5">Configure 3 Booking Classes</div>
+          
+          <div class="space-y-2.5">
+            <!-- Tier 1: VIP -->
+            <div class="grid grid-cols-12 gap-2 items-center bg-kbr-darkest/80 p-2.5 rounded-lg border border-slate-700">
+              <div class="col-span-12 sm:col-span-4 text-xs font-semibold text-kbr-gold">1. VIP / Dignitary Class</div>
+              <div class="col-span-4 sm:col-span-3">
+                <input type="number" id="edit-vip-kes" value="10000" min="0" placeholder="KES" class="w-full px-2 py-1.5 bg-kbr-teal border border-slate-600 rounded text-xs text-white" title="Price in KES">
+              </div>
+              <div class="col-span-4 sm:col-span-2">
+                <input type="number" id="edit-vip-usd" value="80" min="0" placeholder="USD" class="w-full px-2 py-1.5 bg-kbr-teal border border-slate-600 rounded text-xs text-white" title="Price in USD">
+              </div>
+              <div class="col-span-4 sm:col-span-3">
+                <input type="number" id="edit-vip-seats" value="15" min="1" placeholder="Seats" class="w-full px-2 py-1.5 bg-kbr-teal border border-slate-600 rounded text-xs text-white" title="Remaining Seats">
+              </div>
+            </div>
+
+            <!-- Tier 2: Investor & Guest -->
+            <div class="grid grid-cols-12 gap-2 items-center bg-kbr-darkest/80 p-2.5 rounded-lg border border-slate-700">
+              <div class="col-span-12 sm:col-span-4 text-xs font-semibold text-cyan-300">2. Investor &amp; Guest Class</div>
+              <div class="col-span-4 sm:col-span-3">
+                <input type="number" id="edit-inv-kes" value="3500" min="0" placeholder="KES" class="w-full px-2 py-1.5 bg-kbr-teal border border-slate-600 rounded text-xs text-white" title="Price in KES">
+              </div>
+              <div class="col-span-4 sm:col-span-2">
+                <input type="number" id="edit-inv-usd" value="28" min="0" placeholder="USD" class="w-full px-2 py-1.5 bg-kbr-teal border border-slate-600 rounded text-xs text-white" title="Price in USD">
+              </div>
+              <div class="col-span-4 sm:col-span-3">
+                <input type="number" id="edit-inv-seats" value="35" min="1" placeholder="Seats" class="w-full px-2 py-1.5 bg-kbr-teal border border-slate-600 rounded text-xs text-white" title="Remaining Seats">
+              </div>
+            </div>
+
+            <!-- Tier 3: General Free -->
+            <div class="grid grid-cols-12 gap-2 items-center bg-kbr-darkest/80 p-2.5 rounded-lg border border-slate-700">
+              <div class="col-span-12 sm:col-span-6 text-xs font-semibold text-emerald-300">3. General Class (FREE Admission)</div>
+              <div class="col-span-6 sm:col-span-3 text-[11px] text-slate-400">Price: FREE (KES 0)</div>
+              <div class="col-span-6 sm:col-span-3">
+                <input type="number" id="edit-gen-seats" value="60" min="1" placeholder="Free Seats" class="w-full px-2 py-1.5 bg-kbr-teal border border-slate-600 rounded text-xs text-white" title="Remaining Seats">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-3">
+          <button type="button" onclick="closeEventModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700">Cancel</button>
+          <button type="submit" class="gold-btn px-6 py-2 rounded-lg text-sm">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION BANNER
+       ===================================================================== -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-kbr-darkest border border-kbr-gold shadow-2xl text-sm text-white transition-all">
+    <i class="fa-solid fa-circle-check text-kbr-gold text-base"></i>
+    <span id="toast-message">Action completed successfully.</span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT (SUPABASE-READY ARCHITECTURE)
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. DATA & SUPABASE-READY SERVICE LAYER
+     * When you are ready to connect Supabase in Step 2, replace the localStorage
+     * calls inside `DataService` with `supabase.from('events')...` queries!
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      EVENTS: 'kabiru_portal_events_v1',
+      BOOKINGS: 'kabiru_portal_bookings_v1',
+      ADMIN_MODE: 'kabiru_portal_admin_v1'
+    };
+
+    const DEFAULT_EVENTS = [
+      {
+        id: 'evt-kabiru-prelaunch-2026',
+        title: 'KABIRU PRE-LAUNCH EVENT',
+        subtitle: 'Tau Africa Foundation & Kabiru Ecosystem Family Tree',
+        date: 'Monday, 21st December 2026',
+        yearTag: '2026',
+        time: '2:00 PM – 4:00 PM',
+        venue: 'Davana Hotel, Donholm, Nairobi (In-Person)',
+        category: 'Launch',
+        theme: 'aquarius',
+        topics: [
+          'Credit Value Economy',
+          'Power of Declarations',
+          'Liquid & Utility Credits',
+          'Family Tree & Community Value'
+        ],
+        tiers: {
+          vip: {
+            name: 'VIP / Dignitary Class',
+            subtitle: 'Front Row / Priority',
+            priceIkbc: 10000,
+            priceKes: 10000,
+            priceUsd: 80,
+            remaining: 12
+          },
+          investor: {
+            name: 'Investor & Guest Class',
+            subtitle: 'Reserved Seating',
+            priceIkbc: 3500,
+            priceKes: 3500,
+            priceUsd: 28,
+            remaining: 28
+          },
+          general: {
+            name: 'General Class (Merch Gate-Pass)',
+            subtitle: 'Free Entry with Any Kabiru Store/Gate Item (T-Shirt, Hat, Calendar, Book)',
+            priceIkbc: 0,
+            priceKes: 0,
+            priceUsd: 0,
+            remaining: 45
+          }
+        }
+      },
+      {
+        id: 'evt-credit-summit-2027',
+        title: 'CREDIT-VALUE ECONOMY SUMMIT',
+        subtitle: 'Tau Africa Foundation & iKbc Sovereign Council',
+        date: 'Saturday, 16th January 2027',
+        yearTag: '2027',
+        time: '10:00 AM – 3:00 PM',
+        venue: 'Kabiru Ecosystem Family Tree HQ, Nairobi (In-Person)',
+        category: 'Summit',
+        theme: 'gold',
+        topics: [
+          'iKbc Gate 1:1 Onboarding',
+          'Cushioning Against Debt Systems',
+          'Community Treasury Declarations'
+        ],
+        tiers: {
+          vip: {
+            name: 'VIP / Dignitary Class',
+            subtitle: 'Front Row & Council Lunch',
+            priceIkbc: 15000,
+            priceKes: 15000,
+            priceUsd: 115,
+            remaining: 18
+          },
+          investor: {
+            name: 'Investor & Guest Class',
+            subtitle: 'Reserved Executive Seating',
+            priceIkbc: 5000,
+            priceKes: 5000,
+            priceUsd: 38,
+            remaining: 40
+          },
+          general: {
+            name: 'General Class (Merch Gate-Pass)',
+            subtitle: 'Free Entry with Any Kabiru Store/Gate Item (T-Shirt, Hat, Calendar, Book)',
+            priceIkbc: 0,
+            priceKes: 0,
+            priceUsd: 0,
+            remaining: 80
+          }
+        }
+      },
+      {
+        id: 'evt-trusted-ledgers-2027',
+        title: 'TRUSTED LEDGERS & FAMILY TREE WORKSHOP',
+        subtitle: 'Kabiru Ecosystem Technical & Community Onboarding',
+        date: 'Thursday, 4th February 2027',
+        yearTag: '2027',
+        time: '2:00 PM – 5:00 PM',
+        venue: 'Kabiru HQ & Online Livestream (Hybrid)',
+        category: 'Workshop',
+        theme: 'cyan',
+        topics: [
+          'Family Tree Registration (kabiru.org)',
+          'Liquid & Utility Credit Wallets',
+          'Community Value Verification'
+        ],
+        tiers: {
+          vip: {
+            name: 'VIP / Dignitary Class',
+            subtitle: 'Front Row / Priority',
+            priceIkbc: 8000,
+            priceKes: 8000,
+            priceUsd: 62,
+            remaining: 10
+          },
+          investor: {
+            name: 'Investor & Guest Class',
+            subtitle: 'Reserved Seating',
+            priceIkbc: 2500,
+            priceKes: 2500,
+            priceUsd: 20,
+            remaining: 30
+          },
+          general: {
+            name: 'General Class (Merch Gate-Pass)',
+            subtitle: 'Free Entry with Any Kabiru Store/Gate Item (T-Shirt, Hat, Calendar, Book)',
+            priceIkbc: 0,
+            priceKes: 0,
+            priceUsd: 0,
+            remaining: 100
+          }
+        }
+      }
+    ];
+
+    const DEFAULT_BOOKINGS = [
+      {
+        ticketId: 'KBR-2026-1041',
+        eventId: 'evt-kabiru-prelaunch-2026',
+        eventTitle: 'KABIRU PRE-LAUNCH EVENT',
+        tierKey: 'vip',
+        tierName: 'VIP / Dignitary Class',
+        name: 'Hon. Samuel Mutua',
+        phone: '+254 711 234 567',
+        email: 's.mutua@example.org',
+        org: 'East Africa Trade Council',
+        qty: 2,
+        totalKes: 20000,
+        displayAmount: '20,000 iKbc',
+        paymentMethod: 'Kabiru Wallet (1:1 iKbc)',
+        checkedIn: false,
+        createdAt: '2026-12-10T10:15:00Z'
+      },
+      {
+        ticketId: 'KBR-2026-1042',
+        eventId: 'evt-kabiru-prelaunch-2026',
+        eventTitle: 'KABIRU PRE-LAUNCH EVENT',
+        tierKey: 'investor',
+        tierName: 'Investor & Guest Class',
+        name: 'Faith Njeri Kamau',
+        phone: '+254 722 890 123',
+        email: 'faith.kamau@example.com',
+        org: 'Amani Capital Partners',
+        qty: 1,
+        totalKes: 3500,
+        displayAmount: 'KES 3,500',
+        paymentMethod: 'M-Pesa Express',
+        checkedIn: true,
+        createdAt: '2026-12-10T14:20:00Z'
+      }
+    ];
+
+    // Application State
+    let eventsState = [];
+    let bookingsState = [];
+    let isAdminMode = true;
+    // Tracks seat stepper quantities per event & tier: { "eventId_tierKey": 1 }
+    let seatSelections = {};
+
+    // Initialize State from LocalStorage
+    function initAppState() {
+      try {
+        const savedEvents = localStorage.getItem(STORAGE_KEYS.EVENTS);
+        const savedBookings = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+        const savedAdmin = localStorage.getItem(STORAGE_KEYS.ADMIN_MODE);
+
+        eventsState = savedEvents ? JSON.parse(savedEvents) : JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+        bookingsState = savedBookings ? JSON.parse(savedBookings) : JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+        isAdminMode = savedAdmin !== null ? JSON.parse(savedAdmin) : true;
+      } catch (e) {
+        console.error('Error loading local state:', e);
+        eventsState = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+        bookingsState = JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+      }
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(eventsState));
+      localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(bookingsState));
+      localStorage.setItem(STORAGE_KEYS.ADMIN_MODE, JSON.stringify(isAdminMode));
+    }
+
+    /**
+     * =========================================================================
+     * 2. RENDERING FUNCTIONS
+     * =========================================================================
+     */
+    function renderAll() {
+      updateAdminModeUI();
+      renderEventsFeed();
+      renderSidebarUpcoming();
+      updateDashboardStats();
+      renderBookingsTable();
+      renderMyTickets();
+      renderAdminEventsList();
+    }
+
+    // Generate Custom Cosmic Artwork SVG for Event Thumbnail
+    function getEventArtworkSVG(theme) {
+      if (theme === 'gold') {
+        return `
+          <svg class="w-full h-full object-cover" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="gBg" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stop-color="#1e4e5f"/>
+                <stop offset="100%" stop-color="#071920"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="220" fill="url(#gBg)"/>
+            <circle cx="150" cy="110" r="65" fill="none" stroke="#e5b94c" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle cx="150" cy="110" r="46" fill="#d97706" stroke="#fde047" stroke-width="3"/>
+            <text x="150" y="106" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="16" fill="#fffbeb">iKbc</text>
+            <text x="150" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="9" fill="#fef08a">SOVEREIGN</text>
+            <text x="150" y="28" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="13" fill="#f6d36b">CREDIT-VALUE SUMMIT</text>
+          </svg>`;
+      }
+      // Default Aquarius Cosmic & Coins Thumbnail (matching user's Kabiru Pre-Launch poster)
+      return `
+        <svg class="w-full h-full object-cover" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cosmicBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#082430"/>
+              <stop offset="50%" stop-color="#0f3e4d"/>
+              <stop offset="100%" stop-color="#061922"/>
+            </linearGradient>
+            <linearGradient id="waterFlow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="220" fill="url(#cosmicBg)"/>
+          <!-- Stars -->
+          <g fill="#fde047" opacity="0.85">
+            <circle cx="30" cy="40" r="1.5"/><circle cx="270" cy="35" r="2"/><circle cx="145" cy="45" r="1.5"/>
+            <circle cx="95" cy="180" r="1.5"/><circle cx="255" cy="185" r="1.5"/><circle cx="45" cy="150" r="1.2"/>
+          </g>
+          <!-- Banner Header -->
+          <text x="150" y="25" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="15" fill="#f6d36b" letter-spacing="1">KABIRU PRE LAUNCH</text>
+          <text x="150" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="7.5" fill="#cbd5e1">TAU AFRICA FOUNDATION &amp; FAMILY TREE</text>
+          <!-- Aquarius Vessel & Flowing Stream -->
+          <path d="M35 72 Q55 58 72 78 L62 102 Q40 98 35 72 Z" fill="#0891b2" stroke="#e5b94c" stroke-width="2"/>
+          <path d="M68 92 C95 110, 75 165, 115 195" stroke="url(#waterFlow)" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.85"/>
+          <!-- Nairobi Skyline Silhouette -->
+          <g fill="#071d26" stroke="#38bdf8" stroke-width="0.6" opacity="0.9">
+            <rect x="115" y="135" width="16" height="60"/><rect x="135" y="115" width="20" height="80"/>
+            <rect x="160" y="128" width="18" height="67"/><rect x="182" y="142" width="15" height="53"/>
+          </g>
+          <!-- 3 Ecosystem Coins: iKbc Gate (Green), Sovereign (Gold), Royal (Purple) -->
+          <g>
+            <circle cx="232" cy="95" r="30" fill="#059669" stroke="#a7f3d0" stroke-width="2.5"/>
+            <text x="232" y="81" text-anchor="middle" font-size="7" font-weight="bold" fill="#ecfdf5">1:1</text>
+            <text x="232" y="99" text-anchor="middle" font-family="Cinzel, serif" font-size="13" font-weight="800" fill="#ffffff">iKbc</text>
+            <text x="232" y="111" text-anchor="middle" font-size="7" font-weight="bold" fill="#d1fae5">GATE</text>
+          </g>
+          <g>
+            <circle cx="202" cy="158" r="23" fill="#d97706" stroke="#fde047" stroke-width="2"/>
+            <text x="202" y="161" text-anchor="middle" font-family="Cinzel, serif" font-size="10" font-weight="800" fill="#fffbeb">iKbc</text>
+            <text x="202" y="171" text-anchor="middle" font-size="5.5" font-weight="bold" fill="#fef08a">SOVEREIGN</text>
+          </g>
+          <g>
+            <circle cx="256" cy="160" r="22" fill="#9333ea" stroke="#f5d0fe" stroke-width="2"/>
+            <text x="256" y="163" text-anchor="middle" font-family="Cinzel, serif" font-size="10" font-weight="800" fill="#ffffff">iKbc</text>
+            <text x="256" y="173" text-anchor="middle" font-size="6" font-weight="bold" fill="#fae8ff">ROYAL</text>
+          </g>
+          <!-- Bottom Waves -->
+          <path d="M0 198 Q75 182 150 198 T300 198 L300 220 L0 220 Z" fill="#0e7490" opacity="0.85"/>
+        </svg>`;
+    }
+
+    // Render Main Event Cards with 3-Tier Seat Selection & Direct Social Sharing
+    function renderEventsFeed() {
+      const container = document.getElementById('events-feed-container');
+      const filteredEvents = getFilteredEvents();
+
+      if (filteredEvents.length === 0) {
+        container.innerHTML = `
+          <div class="glass-panel rounded-2xl p-10 text-center">
+            <i class="fa-regular fa-calendar-xmark text-4xl text-kbr-gold mb-3"></i>
+            <h3 class="text-lg font-bold text-white">No matching events found</h3>
+            <p class="text-sm text-slate-400 mt-1">Try clearing your search filters or create a new event.</p>
+            <button onclick="resetFilters()" class="mt-4 gold-btn px-4 py-2 rounded-lg text-xs">Reset Filters</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filteredEvents.map(evt => {
+        const vipQty = seatSelections[`${evt.id}_vip`] || 1;
+        const invQty = seatSelections[`${evt.id}_investor`] || 1;
+        const genQty = seatSelections[`${evt.id}_general`] || 1;
+
+        const shareCaption = `Join us at the ${evt.title} on ${evt.date} (${evt.time}) at ${evt.venue}. Reserve your seat at tauafrica.kabiru.org/events`;
+
+        return `
+          <article id="card-${evt.id}" class="glass-panel rounded-2xl p-5 sm:p-6 shadow-2xl border border-kbr-gold/40 relative transition-all">
+            
+            <!-- Admin Quick Controls (Visible when Admin Mode is active) -->
+            ${isAdminMode ? `
+              <div class="flex flex-wrap items-center justify-end gap-2 mb-3 pb-2.5 border-b border-slate-700/60">
+                <span class="text-[11px] text-slate-400 mr-auto"><i class="fa-solid fa-shield-halved text-kbr-gold mr-1"></i> Admin Controls:</span>
+                <button onclick="openEventModal('${evt.id}')" class="px-2.5 py-1 rounded-md bg-kbr-teal hover:bg-kbr-cardHover border border-kbr-gold/40 text-kbr-gold text-xs font-medium flex items-center gap-1">
+                  <i class="fa-solid fa-pen"></i> Edit Event
+                </button>
+                <button onclick="deleteEvent('${evt.id}')" class="px-2.5 py-1 rounded-md bg-rose-950/70 hover:bg-rose-900 border border-rose-500/40 text-rose-300 text-xs font-medium flex items-center gap-1">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+                <button onclick="switchView('bookings')" class="px-2.5 py-1 rounded-md bg-kbr-teal hover:bg-kbr-cardHover border border-cyan-500/40 text-cyan-300 text-xs font-medium flex items-center gap-1">
+                  <i class="fa-solid fa-users"></i> Manage Attendees
+                </button>
+              </div>
+            ` : ''}
+
+            <!-- Event Header Block: Thumbnail + Core Metadata -->
+            <div class="flex flex-col sm:flex-row gap-5">
+              <!-- Event Poster Artwork -->
+              <div class="w-full sm:w-52 h-44 sm:h-40 rounded-xl overflow-hidden border border-kbr-gold/50 shadow-lg shrink-0 bg-kbr-darkest">
+                ${getEventArtworkSVG(evt.theme)}
+              </div>
+
+              <!-- Event Title, Schedule, Venue & Covering Topics -->
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-kbr-gold/20 text-kbr-gold border border-kbr-gold/30">
+                    ${evt.category}
+                  </span>
+                  <span class="text-xs text-cyan-300 font-medium">tauafrica.kabiru.org</span>
+                </div>
+
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-1 tracking-wide">
+                  ${evt.title}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">
+                  ${evt.subtitle}
+                </p>
+
+                <div class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-200">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="fa-regular fa-calendar text-kbr-gold"></i>
+                      <strong>${evt.date}</strong>
+                    </span>
+                    <span class="text-slate-500">|</span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="fa-regular fa-clock text-kbr-gold"></i>
+                      ${evt.time}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-slate-300">
+                    <i class="fa-solid fa-location-dot text-kbr-gold"></i>
+                    <span>${evt.venue}</span>
+                  </div>
+                </div>
+
+                <!-- Covering Topic Pills -->
+                <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs text-slate-400 mr-1">Covering:</span>
+                  ${evt.topics.map(topic => `
+                    <span class="px-2.5 py-0.5 rounded-full bg-kbr-darkest/90 border border-cyan-500/30 text-[11px] text-slate-200">
+                      ${topic}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- ===============================================================
+                 3-CLASS SEAT SELECTION SECTION
+                 =============================================================== -->
+            <div class="mt-6 pt-5 border-t border-slate-700/70">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-white tracking-wide">Select Seat Class</h3>
+                <span class="text-[11px] text-slate-400">Instant Digital E-Ticket Issued</span>
+              </div>
+
+              <div class="space-y-3">
+                
+                <!-- CLASS 1: VIP / DIGNITARY CLASS -->
+                <div class="bg-kbr-darkest/75 hover:bg-kbr-darkest border border-kbr-gold/30 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-kbr-gold/15 border border-kbr-gold/40 flex items-center justify-center text-kbr-gold shrink-0">
+                      <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white">
+                        ${evt.tiers.vip.name} &mdash; 
+                        <span class="text-kbr-gold">${(evt.tiers.vip.priceIkbc || evt.tiers.vip.priceKes).toLocaleString()} iKbc / KES ${evt.tiers.vip.priceKes.toLocaleString()} / $${evt.tiers.vip.priceUsd}</span>
+                      </div>
+                      <div class="text-xs text-slate-400">${evt.tiers.vip.subtitle} &bull; <span class="text-emerald-400">1:1 iKbc:KES Parity</span></div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800">
+                    <span class="text-xs text-slate-300 font-medium">${evt.tiers.vip.remaining} seats remaining</span>
+                    
+                    <!-- Stepper -->
+                    <div class="inline-flex items-center bg-kbr-teal border border-slate-600 rounded-lg overflow-hidden">
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'vip', -1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">-</button>
+                      <span id="qty-${evt.id}-vip" class="px-2.5 py-1 text-xs font-bold text-white min-w-[28px] text-center">${vipQty}</span>
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'vip', 1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">+</button>
+                    </div>
+
+                    <button onclick="openBookingModal('${evt.id}', 'vip')" ${evt.tiers.vip.remaining <= 0 ? 'disabled' : ''} 
+                      class="gold-btn px-4 py-2 rounded-lg text-xs whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed">
+                      ${evt.tiers.vip.remaining > 0 ? 'Book Seat' : 'Sold Out'}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- CLASS 2: INVESTOR & GUEST CLASS -->
+                <div class="bg-kbr-darkest/75 hover:bg-kbr-darkest border border-cyan-500/25 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                      <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white">
+                        ${evt.tiers.investor.name} &mdash; 
+                        <span class="text-kbr-gold">${(evt.tiers.investor.priceIkbc || evt.tiers.investor.priceKes).toLocaleString()} iKbc / KES ${evt.tiers.investor.priceKes.toLocaleString()} / $${evt.tiers.investor.priceUsd}</span>
+                      </div>
+                      <div class="text-xs text-slate-400">${evt.tiers.investor.subtitle} &bull; <span class="text-emerald-400">1:1 iKbc:KES Parity</span></div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800">
+                    <span class="text-xs text-slate-300 font-medium">${evt.tiers.investor.remaining} seats remaining</span>
+                    
+                    <div class="inline-flex items-center bg-kbr-teal border border-slate-600 rounded-lg overflow-hidden">
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'investor', -1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">-</button>
+                      <span id="qty-${evt.id}-investor" class="px-2.5 py-1 text-xs font-bold text-white min-w-[28px] text-center">${invQty}</span>
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'investor', 1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">+</button>
+                    </div>
+
+                    <button onclick="openBookingModal('${evt.id}', 'investor')" ${evt.tiers.investor.remaining <= 0 ? 'disabled' : ''} 
+                      class="gold-btn px-4 py-2 rounded-lg text-xs whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed">
+                      ${evt.tiers.investor.remaining > 0 ? 'Book Seat' : 'Sold Out'}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- CLASS 3: GENERAL CLASS (MERCH GATE-PASS) -->
+                <div class="bg-kbr-darkest/75 hover:bg-kbr-darkest border border-emerald-500/25 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+                      <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white">
+                        ${evt.tiers.general.name} &mdash; 
+                        <span class="text-emerald-400 font-extrabold">FREE w/ Merch Item</span>
+                      </div>
+                      <div class="text-xs text-slate-300">Requires any Kabiru item (T-Shirt, Hat, Calendar, Book) from online store or at Gate</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800">
+                    <span class="text-xs text-slate-300 font-medium">${evt.tiers.general.remaining} seats remaining</span>
+                    
+                    <div class="inline-flex items-center bg-kbr-teal border border-slate-600 rounded-lg overflow-hidden">
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'general', -1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">-</button>
+                      <span id="qty-${evt.id}-general" class="px-2.5 py-1 text-xs font-bold text-white min-w-[28px] text-center">${genQty}</span>
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'general', 1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">+</button>
+                    </div>
+
+                    <button onclick="openBookingModal('${evt.id}', 'general')" ${evt.tiers.general.remaining <= 0 ? 'disabled' : ''} 
+                      class="gold-btn px-4 py-2 rounded-lg text-xs whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed">
+                      ${evt.tiers.general.remaining > 0 ? 'Reserve Gate Pass' : 'Full'}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- CLASS 2: INVESTOR & GUEST CLASS -->
+                <div class="bg-kbr-darkest/75 hover:bg-kbr-darkest border border-cyan-500/25 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                      <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white">
+                        ${evt.tiers.investor.name} &mdash; 
+                        <span class="text-kbr-gold">KES ${evt.tiers.investor.priceKes.toLocaleString()} / $${evt.tiers.investor.priceUsd}</span>
+                      </div>
+                      <div class="text-xs text-slate-400">${evt.tiers.investor.subtitle}</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800">
+                    <span class="text-xs text-slate-300 font-medium">${evt.tiers.investor.remaining} seats remaining</span>
+                    
+                    <div class="inline-flex items-center bg-kbr-teal border border-slate-600 rounded-lg overflow-hidden">
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'investor', -1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">-</button>
+                      <span id="qty-${evt.id}-investor" class="px-2.5 py-1 text-xs font-bold text-white min-w-[28px] text-center">${invQty}</span>
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'investor', 1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">+</button>
+                    </div>
+
+                    <button onclick="openBookingModal('${evt.id}', 'investor')" ${evt.tiers.investor.remaining <= 0 ? 'disabled' : ''} 
+                      class="gold-btn px-4 py-2 rounded-lg text-xs whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed">
+                      ${evt.tiers.investor.remaining > 0 ? 'Book Seat' : 'Sold Out'}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- CLASS 3: GENERAL CLASS (FREE) -->
+                <div class="bg-kbr-darkest/75 hover:bg-kbr-darkest border border-emerald-500/25 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+                      <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-white">
+                        ${evt.tiers.general.name} &mdash; 
+                        <span class="text-emerald-400 font-extrabold">FREE</span>
+                      </div>
+                      <div class="text-xs text-slate-400">${evt.tiers.general.subtitle}</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800">
+                    <span class="text-xs text-slate-300 font-medium">${evt.tiers.general.remaining} seats remaining</span>
+                    
+                    <div class="inline-flex items-center bg-kbr-teal border border-slate-600 rounded-lg overflow-hidden">
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'general', -1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">-</button>
+                      <span id="qty-${evt.id}-general" class="px-2.5 py-1 text-xs font-bold text-white min-w-[28px] text-center">${genQty}</span>
+                      <button type="button" onclick="adjustSeatQty('${evt.id}', 'general', 1)" class="px-2.5 py-1 text-slate-300 hover:text-white hover:bg-slate-700 font-bold">+</button>
+                    </div>
+
+                    <button onclick="openBookingModal('${evt.id}', 'general')" ${evt.tiers.general.remaining <= 0 ? 'disabled' : ''} 
+                      class="gold-btn px-4 py-2 rounded-lg text-xs whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed">
+                      ${evt.tiers.general.remaining > 0 ? 'Book for Free' : 'Full'}
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- ===============================================================
+                 SHARE EVENT DIRECTLY BAR (WHATSAPP + SOCIAL MEDIA)
+                 =============================================================== -->
+            <div class="mt-6 pt-4 border-t border-slate-700/70">
+              <div class="text-xs font-bold text-white mb-2.5">Share Event Directly</div>
+              
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- WhatsApp Primary Share Button + Caption Preview -->
+                <button onclick="shareToWhatsApp('${evt.id}')" class="flex-1 min-w-[240px] bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 rounded-xl px-3.5 py-2 flex items-center gap-2.5 text-left shadow-md transition">
+                  <i class="fa-brands fa-whatsapp text-2xl shrink-0"></i>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold leading-tight">Share on WhatsApp</div>
+                    <div class="text-[10px] font-medium text-slate-900/90 truncate">“${shareCaption}”</div>
+                  </div>
+                </button>
+
+                <!-- Facebook -->
+                <button onclick="shareToFacebook('${evt.id}')" class="px-3.5 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+                  <i class="fa-brands fa-facebook"></i> Facebook
+                </button>
+
+                <!-- Twitter / X -->
+                <button onclick="shareToTwitter('${evt.id}')" class="px-3.5 py-2.5 rounded-xl bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+                  <i class="fa-brands fa-x-twitter"></i> Twitter/X
+                </button>
+
+                <!-- Copy Link -->
+                <button onclick="copyEventLink('${evt.id}')" class="px-3.5 py-2.5 rounded-xl bg-kbr-darkest hover:bg-slate-800 border border-slate-600 text-slate-200 text-xs font-semibold flex items-center gap-1.5">
+                  <i class="fa-solid fa-link text-kbr-gold"></i> Copy Link
+                </button>
+              </div>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Sidebar Upcoming Events List
+    function renderSidebarUpcoming() {
+      const list = document.getElementById('sidebar-upcoming-list');
+      list.innerHTML = eventsState.map(evt => `
+        <div onclick="scrollToEvent('${evt.id}')" class="p-3 rounded-xl bg-kbr-darkest/70 hover:bg-kbr-darkest border border-slate-700/60 hover:border-kbr-gold/50 cursor-pointer transition group">
+          <div class="text-xs font-bold text-white group-hover:text-kbr-gold transition">${evt.title}</div>
+          <div class="flex items-center justify-between mt-1 text-[11px] text-slate-400">
+            <span>${evt.date}</span>
+            <span class="text-kbr-gold font-medium">Book &rarr;</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Update Admin Dashboard Summary Numbers
+    function updateDashboardStats() {
+      const activeCount = eventsState.length;
+      // Base baseline + live bookings so metrics feel alive and immediately reflect user bookings
+      const baseBookings = 380;
+      const baseRevenue = 656500;
+
+      const liveSeats = bookingsState.reduce((sum, b) => sum + Number(b.qty || 1), 0);
+      const liveRevenue = bookingsState.reduce((sum, b) => sum + Number(b.totalKes || 0), 0);
+
+      const totalBookings = baseBookings + liveSeats;
+      const totalRevenue = baseRevenue + liveRevenue;
+
+      document.getElementById('stat-active-events').textContent = activeCount;
+      document.getElementById('stat-total-bookings').textContent = totalBookings.toLocaleString();
+      
+      const formattedRev = totalRevenue >= 1000 
+        ? `KES ${Math.round(totalRevenue / 1000)}K` 
+        : `KES ${totalRevenue.toLocaleString()}`;
+      document.getElementById('stat-total-revenue').textContent = formattedRev;
+
+      // Update My Tickets badge
+      const badge = document.getElementById('nav-ticket-badge');
+      if (bookingsState.length > 0) {
+        badge.textContent = bookingsState.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. INTERACTIVE BOOKING WORKFLOW
+     * =========================================================================
+     */
+    function adjustSeatQty(eventId, tierKey, delta) {
+      const evt = eventsState.find(e => e.id === eventId);
+      if (!evt) return;
+      const maxAvailable = evt.tiers[tierKey].remaining;
+      const key = `${eventId}_${tierKey}`;
+      const current = seatSelections[key] || 1;
+      const next = Math.max(1, Math.min(maxAvailable || 1, current + delta));
+      seatSelections[key] = next;
+
+      const el = document.getElementById(`qty-${eventId}-${tierKey}`);
+      if (el) el.textContent = next;
+    }
+
+    function openBookingModal(eventId, tierKey) {
+      const evt = eventsState.find(e => e.id === eventId);
+      if (!evt) return;
+      const tier = evt.tiers[tierKey];
+      if (tier.remaining <= 0) {
+        showToast('Sorry, this seat class is fully booked.');
+        return;
+      }
+
+      const selectedQty = seatSelections[`${eventId}_${tierKey}`] || 1;
+      const ikbcUnit = tier.priceIkbc || tier.priceKes;
+
+      document.getElementById('booking-event-id').value = eventId;
+      document.getElementById('booking-tier-key').value = tierKey;
+      document.getElementById('modal-event-title').textContent = evt.title;
+      document.getElementById('modal-event-meta').textContent = `${evt.date} (${evt.time}) • ${evt.venue}`;
+      document.getElementById('modal-tier-name').textContent = tier.name;
+      document.getElementById('modal-tier-desc').textContent = tier.subtitle;
+      document.getElementById
